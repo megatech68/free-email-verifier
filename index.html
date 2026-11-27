@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Email Verifier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23228b5e%22/%3E%3Cpath d=%22M6.5 12.5l3.5 3.5 7.5-8%22 stroke=%22white%22 stroke-width=%222.6%22 fill=%22none%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="web">
+<div class="app">
+  <header>
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#228b5e"/><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Free Email Verifier</h1>
+    <a id="settings" href="#" title="Settings">⚙</a>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="single">Single</button>
+    <button class="tab" data-tab="bulk">Bulk</button>
+    <button class="tab" data-tab="bounce">Bounce</button>
+  </div>
+
+  <section id="single" class="panel active">
+    <form id="singleForm">
+      <input id="email" type="text" placeholder="name@example.com" autocomplete="off" autofocus>
+      <button type="submit">Verify</button>
+    </form>
+    <div id="singleResult"></div>
+  </section>
+
+  <section id="bulk" class="panel">
+    <textarea id="bulkInput" placeholder="Paste emails (any format — one per line, CSV, text)…"></textarea>
+    <div class="row">
+      <label class="file">Upload CSV/TXT<input id="file" type="file" accept=".csv,.txt"></label>
+      <button id="bulkGo">Verify all</button>
+    </div>
+    <div id="progress"></div>
+    <div id="summary"></div>
+    <div class="tableWrap"><table id="bulkTable"></table></div>
+    <button id="export" hidden>Download CSV</button>
+  </section>
+
+  <section id="bounce" class="panel">
+    <textarea id="bounceInput" placeholder="Paste the 'Undeliverable' / 'Mail Delivery Failed' message you got back…"></textarea>
+    <button id="bounceGo">Explain bounce</button>
+    <div id="bounceResult"></div>
+  </section>
+
+  <section id="settingsPanel" class="panel">
+    <div class="sect">Mailbox check (needed for ✅ SENDABLE)</div>
+    <p class="hint">Confirms the person's inbox really exists. No install needed: make a free account, copy your API key, and paste it here.</p>
+    <select id="provider">
+      <option value="">Off (domain checks only)</option>
+      <option value="zerobounce">ZeroBounce: 100 free checks every month</option>
+      <option value="hunter">Hunter.io: free monthly checks</option>
+    </select>
+    <p class="hint" id="providerHelp"></p>
+    <input id="apiKey" type="text" placeholder="Paste your API key">
+    <input id="smtpUrl" type="text" placeholder="http://localhost:3000" hidden>
+    <div class="row btns"><button id="smtpSave">Save</button><button id="smtpTest" class="ghost">Test</button></div>
+    <div id="smtpStatus" class="status"></div>
+
+    <div class="sect" style="margin-top:16px">Your sending email (recommended)</div>
+    <p class="hint">Checks your domain's SPF, DKIM and DMARC. If they're missing, your emails are more likely to be blocked or go to junk.</p>
+    <input id="senderEmail" type="text" placeholder="you@yourcompany.com">
+    <div class="row btns"><button id="senderCheck">Check my domain</button></div>
+    <div id="senderStatus" class="status"></div>
+
+    <div class="row btns" style="margin-top:16px"><button id="settingsBack" class="ghost">← Back</button></div>
+  </section>
+
+  <footer id="mode"></footer>
+</div>
+  <p class="foot">Runs in your browser. Emails and API keys stay on this device. They are not stored on this site.</p>
+  <script src="storage-shim.js"></script>
+  <script src="verifier.js"></script>
+  <script src="insights.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
